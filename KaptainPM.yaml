@@ -1,0 +1,12 @@
+apiVersion: kaptain.org/1.39
+kind: kubernetes-bundle-resources
+metadata:
+  description: "Sign-in for the dashboard through Envoy Gateway and OpenID Connect, as a bundle to deploy with the product."
+
+spec:
+  layers:
+    - layerset-cluster-use-project:[1.1]
+  global:
+    release:
+      versioning:
+        maxParts: '2'
