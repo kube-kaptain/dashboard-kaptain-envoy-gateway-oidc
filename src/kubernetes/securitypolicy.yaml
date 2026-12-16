@@ -1,0 +1,47 @@
+# Has Envoy Gateway send anyone who opens the dashboard to sign in first,
+# with an OpenID Connect provider, and keep them signed in with cookies.
+#
+# It is attached to the dashboard's main route alone: the page, and the api
+# as the page uses it. Agents push on a route of their own, which this does
+# not touch. A sign-in is a redirect to a page for a person, and an agent
+# cannot follow one. An agent proves itself with its token instead.
+#
+# The provider must have this address registered as a redirect URI:
+#
+#   https://<the dashboard's hostname>/oauth2/callback
+#
+# That is Envoy Gateway's default, taken from the address the request came
+# to. /logout signs out.
+#
+# Anyone the provider lets sign in is let through. Limiting it further, to a
+# group say, is the provider's to do, or an authorization block here.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: ${ProjectName}
+  namespace: ${Environment}
+  labels:
+    app: ${ProjectName}
+    app.kubernetes.io/name: ${ProjectName}
+    app.kubernetes.io/version: "${Version}"
+    app.kubernetes.io/managed-by: Kaptain
+    app.kubernetes.io/part-of: ${ProductName}
+    kaptain.org/environment: ${Environment}
+    kaptain.org/product: ${ProductName}
+    kaptain.org/project-name: ${ProjectName}
+    kaptain.org/version: "${Version}"
+    kaptain.org/owner: kube-kaptain
+  annotations:
+    kaptain.org/source-repository: kube-kaptain/dashboard-kaptain-envoy-gateway-oidc
+    kaptain.org/generated-by: Hand-authored
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: ${DashboardKaptainEnvoyGatewayOidc/RouteName}
+  oidc:
+    provider:
+      issuer: ${DashboardKaptainEnvoyGatewayOidc/Issuer}
+    clientID: ${DashboardKaptainEnvoyGatewayOidc/ClientId}
+    clientSecret:
+      name: ${ProjectName}
