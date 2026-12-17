@@ -42,6 +42,7 @@ spec:
   oidc:
     provider:
       issuer: ${DashboardKaptainEnvoyGatewayOidc/Issuer}
+      authorizationEndpoint: "${DashboardKaptainEnvoyGatewayOidc/AuthorizationEndpoint}"
     clientID: ${DashboardKaptainEnvoyGatewayOidc/ClientId}
     clientSecret:
       name: ${ProjectName}
