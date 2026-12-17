@@ -33,11 +33,23 @@ https://<the dashboard's hostname>/oauth2/callback
 
 ## What an Environment Must Give It
 
-| Token                                           | What it is                                   |
-|-------------------------------------------------|----------------------------------------------|
-| `DashboardKaptainEnvoyGatewayOidc/Issuer`       | The provider's issuer URL                    |
-| `DashboardKaptainEnvoyGatewayOidc/ClientId`     | The client id the provider issued            |
-| `DashboardKaptainEnvoyGatewayOidc/ClientSecret` | The client secret, which is a secret         |
+| Token                                                    | What it is                                                  |
+|----------------------------------------------------------|-------------------------------------------------------------|
+| `DashboardKaptainEnvoyGatewayOidc/Issuer`                | The provider's issuer URL                                   |
+| `DashboardKaptainEnvoyGatewayOidc/AuthorizationEndpoint` | The provider's authorization endpoint, with any parameters  |
+| `DashboardKaptainEnvoyGatewayOidc/ClientId`              | The client id the provider issued                           |
+| `DashboardKaptainEnvoyGatewayOidc/ClientSecret`          | The client secret, which is a secret                        |
+
+The authorization endpoint is given in full because some providers need
+parameters on it before they will keep a session going. It is listed as
+`authorization_endpoint` at `<issuer>/.well-known/openid-configuration`.
+
+Google gives a refresh token only when asked for one, and without it the
+session ends with the first token, after about an hour. For Google use:
+
+```
+https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent
+```
 
 `DashboardKaptainEnvoyGatewayOidc/RouteName` is the HTTPRoute to protect. It
 defaults to `dashboard-kaptain`, the product's main route.
