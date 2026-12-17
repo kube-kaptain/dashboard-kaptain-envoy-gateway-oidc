@@ -45,3 +45,7 @@ spec:
     clientID: ${DashboardKaptainEnvoyGatewayOidc/ClientId}
     clientSecret:
       name: ${ProjectName}
+    denyRedirect:
+      headers:
+        - name: sec-fetch-dest
+          value: empty
