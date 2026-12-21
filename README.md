@@ -6,9 +6,12 @@ Sign-in for the dashboard through Envoy Gateway and OpenID Connect, as a bundle 
 ## What It Does
 
 It holds an Envoy Gateway SecurityPolicy and the Secret it needs. The policy
-attaches to the main HTTPRoute of
-[dashboard-kaptain-product](https://github.com/kube-kaptain/dashboard-kaptain-product),
-so anyone who opens the dashboard is sent to sign in first.
+attaches to two HTTPRoutes: the one in
+[dashboard-kaptain-ui-standalone](https://github.com/kube-kaptain/dashboard-kaptain-ui-standalone)
+and the `/api` one for the UI reading data in
+[dashboard-kaptain-api](https://github.com/kube-kaptain/dashboard-kaptain-api).
+So anyone who opens the dashboard is sent to sign in first, and one sign-in
+covers both.
 
 Agents are not affected. They push on a route of their own, which the policy
 does not touch.
@@ -51,8 +54,12 @@ session ends with the first token, after about an hour. For Google use:
 https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent
 ```
 
-`DashboardKaptainEnvoyGatewayOidc/RouteName` is the HTTPRoute to protect. It
-defaults to `dashboard-kaptain`, the product's main route.
+The two HTTPRoutes to protect have defaults:
+
+| Token                                                    | Default                           | What it is             |
+|----------------------------------------------------------|-----------------------------------|------------------------|
+| `DashboardKaptainEnvoyGatewayOidc/UiStandaloneRouteName` | `dashboard-kaptain-ui-standalone` | The standalone UI's    |
+| `DashboardKaptainEnvoyGatewayOidc/ApiRouteName`          | `dashboard-kaptain-api`           | The api's, for reading |
 
 
 ## What to Expect
