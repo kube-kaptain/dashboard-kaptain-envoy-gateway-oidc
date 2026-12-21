@@ -1,9 +1,9 @@
 # Has Envoy Gateway send anyone who opens the dashboard to sign in first,
 # with an OpenID Connect provider, and keep them signed in with cookies.
 #
-# It is attached to the dashboard's main route alone: the page, and the api
-# as the page uses it. Agents push on a route of their own, which this does
-# not touch. A sign-in is a redirect to a page for a person, and an agent
+# It is attached to two routes: the standalone UI's, which is the page, and
+# the api's, as the page uses it. One policy for both, so one sign-in covers
+# both. Agents push on a route of their own, which this does not touch. A sign-in is a redirect to a page for a person, and an agent
 # cannot follow one. An agent proves itself with its token instead.
 #
 # The provider must have this address registered as a redirect URI:
@@ -38,7 +38,10 @@ spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
-      name: ${DashboardKaptainEnvoyGatewayOidc/RouteName}
+      name: ${DashboardKaptainEnvoyGatewayOidc/UiStandaloneRouteName}
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: ${DashboardKaptainEnvoyGatewayOidc/ApiRouteName}
   oidc:
     provider:
       issuer: ${DashboardKaptainEnvoyGatewayOidc/Issuer}
